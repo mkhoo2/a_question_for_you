@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# A question for you
 
-## Getting Started
+A small interactive date invitation built with Next.js. The flow asks the recipient a question, lets them choose a date plan, and emails the confirmation through Resend.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 20 or newer
+- pnpm
+- A [Resend](https://resend.com/) account and API key
+
+## Setup
+
+Install dependencies and create a local environment file:
+
+```powershell
+pnpm install
+Copy-Item .env.example .env.local
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Set the environment variables in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_NAME` | Name shown in the invitation. Defaults to `Alex`. |
+| `EMAIL_TO` | Email address that receives the confirmation. |
+| `RESEND_KEY` | Resend API key. Keep this secret; do not use a `NEXT_PUBLIC_` prefix. |
+| `RESEND_FROM` | Sender address. Defaults to `onboarding@resend.dev`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Resend's `onboarding@resend.dev` sender is for testing and has recipient restrictions. To send to other recipients, verify a domain in Resend and set `RESEND_FROM` to an address on that domain.
 
-## Learn More
+Start the development server:
 
-To learn more about Next.js, take a look at the following resources:
+```powershell
+pnpm dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Open [http://localhost:3000](http://localhost:3000). Restart the server after changing environment variables.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+```powershell
+pnpm dev    # Start the development server
+pnpm lint   # Run ESLint
+pnpm build  # Create a production build
+pnpm start  # Serve the production build
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Set the same environment variables in your deployment platform before deploying. Local `.env*` files are ignored by Git; never commit API keys.

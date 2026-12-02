@@ -1,26 +1,207 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --bg: #efe7ff;
+  --card: #fffaf5;
+  --ink: #2b1646;
+  --muted: #6e5a8c;
+  --yes: #ff5a4d;
+  --yes-ink: #fff;
+  --no: #e3d8f7;
+  --no-ink: #2b1646;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  :root:not([data-theme="light"]) {
+    --bg: #1b1030;
+    --card: #2a1a45;
+    --ink: #f6edff;
+    --muted: #b9a5d8;
+    --no: #41305f;
+    --no-ink: #f6edff;
   }
 }
 
+:root[data-theme="dark"] {
+  --bg: #1b1030;
+  --card: #2a1a45;
+  --ink: #f6edff;
+  --muted: #b9a5d8;
+  --no: #41305f;
+  --no-ink: #f6edff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  overflow-x: hidden;
+}
+
+.card {
+  background: var(--card);
+  width: min(440px, 100%);
+  border-radius: 28px;
+  padding: 36px 28px 32px;
+  text-align: center;
+  box-shadow: 0 18px 0 -6px var(--no);
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+}
+
+.emoji {
+  font-size: 84px;
+  line-height: 1;
+  transition: transform 0.25s;
+}
+
+h1 {
+  font-size: clamp(28px, 7vw, 38px);
+  line-height: 1.1;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.4;
+  max-width: 30ch;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  margin-top: 8px;
+  min-height: 90px;
+  width: 100%;
+}
+
+button {
+  font: inherit;
+  font-weight: 800;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  padding: 14px 26px;
+  transition: transform 0.12s, font-size 0.15s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+#yes {
+  background: var(--yes);
+  color: var(--yes-ink);
+  font-size: 18px;
+}
+
+#no {
+  background: var(--no);
+  color: var(--no-ink);
+  font-size: 16px;
+}
+
+.plans {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.plans button {
+  background: var(--no);
+  color: var(--no-ink);
+  border-radius: 18px;
+}
+
+.plans button:hover {
+  background: var(--yes);
+  color: var(--yes-ink);
+}
+
+.plans.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.plans input {
+  font: inherit;
+  font-weight: 500;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border: 2px solid var(--no);
+  background: var(--card);
+  color: var(--ink);
+  width: 100%;
+}
+
+.plans button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.plans button:disabled:hover {
+  background: var(--no);
+  color: var(--no-ink);
+}
+
+.hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hearts span {
+  position: absolute;
+  bottom: -40px;
+  font-size: 28px;
+  animation: rise 3.2s ease-in forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hearts {
+    display: none;
+  }
+
+  button {
+    transition: none;
+  }
 }
